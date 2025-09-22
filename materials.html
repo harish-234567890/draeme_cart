@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materials | Real Estate & Build</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="container nav">
+  <a class="brand" href="index.html"><img src="assets/images/logo.png" alt="Logo"/> Real Estate & Build</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="properties.html">Properties</a>
+    <a href="interior.html">Interior</a>
+    <a href="construction.html">Construction</a>
+    <a class="active" href="materials.html">Materials</a>
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a class="btn" href="login.html">Login</a>
+  </nav>
+</header>
+
+<section class="hero small">
+  <div class="container">
+    <h1>Building Materials</h1>
+    <p>High-quality materials delivered to your site.</p>
+  </div>
+</section>
+
+<section class="container pad">
+  <h2>Available Materials</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="assets/images/material-sample.jpg" alt="Cement">
+      <h3>Cement</h3>
+      <p>Top-grade cement for strong constructions.</p>
+    </div>
+    <div class="card">
+      <img src="assets/images/material-sample.jpg" alt="Steel">
+      <h3>Steel</h3>
+      <p>Durable steel rods and sheets for construction.</p>
+    </div>
+    <div class="card">
+      <img src="assets/images/material-sample.jpg" alt="Bricks">
+      <h3>Bricks & Blocks</h3>
+      <p>High-quality bricks, blocks, and tiles available.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container"><p>© <span id="year"></span> Real Estate & Build</p></div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

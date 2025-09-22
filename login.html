@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Real Estate & Build</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<section class="auth container">
+  <h1>Login</h1>
+  <form action="backend/login.php" method="POST" class="form">
+    <label>Email:</label>
+    <input type="email" name="email" required>
+    <label>Password:</label>
+    <input type="password" name="password" required>
+    <button type="submit" class="btn">Login</button>
+  </form>
+  <p>Don’t have an account? <a href="register.html">Register here</a></p>
+</section>
+
+<footer class="footer">
+  <div class="container"><p>© <span id="year"></span> Real Estate & Build</p></div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

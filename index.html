@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | Real Estate & Build</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
+        crossorigin=""/>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="container nav">
+  <a class="brand" href="index.html">
+    <img src="assets/images/logo.png" alt="Logo"/> Real Estate & Build
+  </a>
+  <nav>
+    <a href="properties.html">Properties</a>
+    <a href="interior.html">Interior</a>
+    <a href="construction.html">Construction</a>
+    <a href="materials.html">Materials</a>
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a class="btn" href="login.html">Login</a>
+  </nav>
+</header>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+  <div class="container">
+    <h1>Your One-Stop Hub for Property, Interior, Construction & Materials</h1>
+    <p>Buy & sell properties, hire designers & contractors, and get building materials from nearby vendors.</p>
+    
+    <div class="search-bar">
+      <input id="q_location" type="text" placeholder="Enter location" />
+      <input id="q_min" type="number" placeholder="Min budget" />
+      <input id="q_max" type="number" placeholder="Max budget" />
+      <select id="q_type">
+        <option value="">Any</option>
+        <option>Buy</option>
+        <option>Sell</option>
+        <option>Rent</option>
+      </select>
+      <button id="btnHomeSearch" class="btn">Search</button>
+      <button id="btnUseGPS" class="btn-outline">Use GPS</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURED PROPERTIES ===== -->
+<section class="container pad">
+  <h2>Featured Properties</h2>
+  <div id="featuredProperties" class="grid">
+    <!-- Example card -->
+    <div class="card">
+      <img src="assets/images/property-sample.jpg" alt="Sample Property" />
+      <h3>3BHK Apartment</h3>
+      <p>Location: Hyderabad • Price: ₹75 Lakhs</p>
+      <a href="properties.html" class="btn-sm">View Details</a>
+    </div>
+  </div>
+  
+  <h2>Explore Nearby on Map</h2>
+  <div id="homeMap" class="map"></div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <p>© <span id="year"></span> Real Estate & Build • <a href="services.html">All Services</a></p>
+  </div>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" 
+        crossorigin=""></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // Auto update year
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Leaflet map
+  var map = L.map('homeMap').setView([17.385044, 78.486671], 12); // Default Hyderabad
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+  }).addTo(map);
+  L.marker([17.385044, 78.486671]).addTo(map)
+    .bindPopup('Featured Property Location')
+    .openPopup();
+</script>
+
+</body>
+</html>
